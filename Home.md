@@ -73,7 +73,7 @@ Table of Contents
 
    This document contains the initial revision of the iana-dns-zone-
    types YANG module.  This module defines derived types for the common
-   parameters of DNS resource records (RR): class and type.  These
+   parameters of DNS resource records (RR): class and type.  These YANG
    types, "rr-class" and "rr-type", reflect the IANA registries "DNS
    CLASSes" and "Resource Record (RR) TYPEs" [IANA-DNS-PARAMETERS].
 
@@ -201,7 +201,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
            description
              "Chaos";
            reference
-             "Moon, D., \"Chaosnet\", A. I. Memo 628, MIT Artificial
+             "Moon, D., 'Chaosnet', A. I. Memo 628, MIT Artificial
               Intelligence Laboratory, June 1981";
          }
          enum HS {
@@ -209,7 +209,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
            description
              "Hesiod";
            reference
-             "Dyer, S. and Hsu, F, \"Hesiod\", Project Athena Technical
+             "Dyer, S. and Hsu, F, 'Hesiod', Project Athena Technical
               Plan - Name Service, April 1987";
          }
          enum NONE {
@@ -251,7 +251,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
        }
        description
          "This type allows for referring to a DNS resource record class
-          using either a mnemonic name or numeric value.";
+          using either the assigned mnemonic name or numeric value.";
      }
 
      typedef rr-type-name {
@@ -492,8 +492,8 @@ Internet-Draft             dns-zone-yang-types            September 2018
               - RFC 2537: RSA/MD5 KEYs and SIGs in the Domain Name
                 System (DNS)
 
-              - RFC 2931: DNS Request and Transaction Signatures (
-                SIG(0)s )
+              - RFC 2931: DNS Request and Transaction Signatures
+                (SIG(0)s)
 
 
 
@@ -617,7 +617,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
              "ATM address.";
            reference
-             "ATM Forum Technical Committee, \"ATM Name System V2.0\",
+             "ATM Forum Technical Committee, 'ATM Name System V2.0',
               AF-DANS-0152.00, July 2000";
          }
          enum NAPTR {
@@ -1107,7 +1107,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
        }
        description
          "This type allows for referring to a DNS resource record type
-          using either a mnemonic name or numeric value.";
+          using either the assigned mnemonic name or numeric value.";
      }
    }
 
@@ -1283,5 +1283,4 @@ Authors' Addresses
 
 
 Lhotka & Spacek          Expires March 24, 2019                [Page 23]
-
 ```
