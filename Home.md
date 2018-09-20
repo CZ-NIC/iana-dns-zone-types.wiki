@@ -1,12 +1,8 @@
 ```
-
-
-
-
 DNSOP Working Group                                            L. Lhotka
 Internet-Draft                                                 P. Spacek
 Intended status: Standards Track                                  CZ.NIC
-Expires: March 23, 2019                               September 19, 2018
+Expires: March 24, 2019                               September 20, 2018
 
 
           YANG Types for DNS Classes and Resource Record Types
@@ -32,7 +28,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on March 23, 2019.
+   This Internet-Draft will expire on March 24, 2019.
 
 Copyright Notice
 
@@ -54,7 +50,7 @@ Copyright Notice
 
 
 
-Lhotka & Spacek          Expires March 23, 2019                 [Page 1]
+Lhotka & Spacek          Expires March 24, 2019                 [Page 1]
 
 Internet-Draft             dns-zone-yang-types            September 2018
 
@@ -64,12 +60,12 @@ Table of Contents
    1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   2
    2.  YANG Design Considerations  . . . . . . . . . . . . . . . . .   2
    3.  YANG Module . . . . . . . . . . . . . . . . . . . . . . . . .   3
-   4.  IANA Considerations . . . . . . . . . . . . . . . . . . . . .  20
+   4.  IANA Considerations . . . . . . . . . . . . . . . . . . . . .  21
      4.1.  URI Registrations . . . . . . . . . . . . . . . . . . . .  22
      4.2.  YANG Module Registrations . . . . . . . . . . . . . . . .  22
    5.  Security Considerations . . . . . . . . . . . . . . . . . . .  22
-   6.  References  . . . . . . . . . . . . . . . . . . . . . . . . .  22
-     6.1.  Normative References  . . . . . . . . . . . . . . . . . .  22
+   6.  References  . . . . . . . . . . . . . . . . . . . . . . . . .  23
+     6.1.  Normative References  . . . . . . . . . . . . . . . . . .  23
      6.2.  Informative References  . . . . . . . . . . . . . . . . .  23
    Authors' Addresses  . . . . . . . . . . . . . . . . . . . . . . .  23
 
@@ -110,7 +106,7 @@ Table of Contents
 
 
 
-Lhotka & Spacek          Expires March 23, 2019                 [Page 2]
+Lhotka & Spacek          Expires March 24, 2019                 [Page 2]
 
 Internet-Draft             dns-zone-yang-types            September 2018
 
@@ -118,9 +114,13 @@ Internet-Draft             dns-zone-yang-types            September 2018
    o  mnemonic name, represented by the enumeration type "rr-class-name"
       and "rr-type-name", respectively.
 
+   As unassigned and reserved class and types values are not included in
+   the mnemonic name enumerations, they can be used only via their
+   decimal codes.
+
 3.  YANG Module
 
-   RFC Editor: In this section, replace all occurrences of 'XXXX' with
+   RFC Editor: In this section, replace all occurrences of "XXXX" with
    the actual RFC number and all occurrences of the revision date below
    with the date of RFC publication (and remove this note).
 
@@ -147,15 +147,37 @@ Internet-Draft             dns-zone-yang-types            September 2018
         <mailto:iana@iana.org>";
 
      description
-       "This YANG module two common derived types to be used for DNS
-        zone data. Both types are direct counterparts of the
-        corresponding IANA registries.";
+       "This YANG module defines two common derived types to be used for
+        DNS zone data. Both types are direct counterparts of the
+        corresponding IANA registries.
+
+        Copyright (c) 2018 IETF Trust and the persons identified as
+        authors of the code. All rights reserved.
+
+        Redistribution and use in source and binary forms, with or
+        without modification, is permitted pursuant to, and subject to
+        the license terms contained in, the Simplified BSD License set
+        forth in Section 4.c of the IETF Trust's Legal Provisions
+        Relating to IETF Documents
+
+
+
+Lhotka & Spacek          Expires March 24, 2019                 [Page 3]
+
+Internet-Draft             dns-zone-yang-types            September 2018
+
+
+        (https://trustee.ietf.org/license-info).
+
+        This version of this YANG module is part of RFC XXXX
+        (https://tools.ietf.org/html/rfcXXXX); see the RFC itself for
+        full legal notices.";
 
      reference
        "IANA 'Domain Name System (DNS) Parameters' registry
         https://www.iana.org/assignments/dns-parameters";
 
-     revision 2018-09-19 {
+     revision 2018-09-20 {
        description
          "Initial revision.";
        reference
@@ -163,13 +185,6 @@ Internet-Draft             dns-zone-yang-types            September 2018
      }
 
      /* Typedefs */
-
-
-
-Lhotka & Spacek          Expires March 23, 2019                 [Page 3]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
 
      typedef rr-class-name {
        type enumeration {
@@ -200,6 +215,14 @@ Internet-Draft             dns-zone-yang-types            September 2018
          enum NONE {
            value "254";
            description
+
+
+
+Lhotka & Spacek          Expires March 24, 2019                 [Page 4]
+
+Internet-Draft             dns-zone-yang-types            September 2018
+
+
              "QCLASS NONE - only meaningful in queries";
            reference
              "RFC 2136: Dynamic Updates in the Domain Name System (DNS
@@ -219,14 +242,6 @@ Internet-Draft             dns-zone-yang-types            September 2018
           numeric values of DNS resource record classes.";
        reference
          "RFC 6895: Domain Name System (DNS) IANA Considerations";
-
-
-
-Lhotka & Spacek          Expires March 23, 2019                 [Page 4]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
      }
 
      typedef rr-class {
@@ -256,6 +271,14 @@ Internet-Draft             dns-zone-yang-types            September 2018
            reference
              "RFC 1035: Domain Names - Implementation and
               Specification";
+
+
+
+Lhotka & Spacek          Expires March 24, 2019                 [Page 5]
+
+Internet-Draft             dns-zone-yang-types            September 2018
+
+
          }
          enum MD {
            value "3";
@@ -275,14 +298,6 @@ Internet-Draft             dns-zone-yang-types            September 2018
              "RFC 1035: Domain Names - Implementation and
               Specification";
          }
-
-
-
-Lhotka & Spacek          Expires March 23, 2019                 [Page 5]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
          enum CNAME {
            value "5";
            description
@@ -312,6 +327,14 @@ Internet-Draft             dns-zone-yang-types            September 2018
            description
              "A mail group member (experimental).";
            reference
+
+
+
+Lhotka & Spacek          Expires March 24, 2019                 [Page 6]
+
+Internet-Draft             dns-zone-yang-types            September 2018
+
+
              "RFC 1035: Domain Names - Implementation and
               Specification";
          }
@@ -331,14 +354,6 @@ Internet-Draft             dns-zone-yang-types            September 2018
              "RFC 1035: Domain Names - Implementation and
               Specification";
          }
-
-
-
-Lhotka & Spacek          Expires March 23, 2019                 [Page 6]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
          enum WKS {
            value "11";
            description
@@ -368,6 +383,14 @@ Internet-Draft             dns-zone-yang-types            September 2018
            description
              "Mailbox or mail list information.";
            reference
+
+
+
+Lhotka & Spacek          Expires March 24, 2019                 [Page 7]
+
+Internet-Draft             dns-zone-yang-types            September 2018
+
+
              "RFC 1035: Domain Names - Implementation and
               Specification";
          }
@@ -387,14 +410,6 @@ Internet-Draft             dns-zone-yang-types            September 2018
              "RFC 1035: Domain Names - Implementation and
               Specification";
          }
-
-
-
-Lhotka & Spacek          Expires March 23, 2019                 [Page 7]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
          enum RP {
            value "17";
            description
@@ -424,6 +439,14 @@ Internet-Draft             dns-zone-yang-types            September 2018
              "ISDN address.";
            reference
              "RFC 1183: New DNS RR Definitions";
+
+
+
+Lhotka & Spacek          Expires March 24, 2019                 [Page 8]
+
+Internet-Draft             dns-zone-yang-types            September 2018
+
+
          }
          enum RT {
            value "21";
@@ -443,14 +466,6 @@ Internet-Draft             dns-zone-yang-types            September 2018
            value "23";
            description
              "Domain name pointer, NSAP style.";
-
-
-
-Lhotka & Spacek          Expires March 23, 2019                 [Page 8]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
            reference
              "- RFC 1348: DNS NSAP RRs
 
@@ -480,6 +495,14 @@ Internet-Draft             dns-zone-yang-types            September 2018
               - RFC 2931: DNS Request and Transaction Signatures (
                 SIG(0)s )
 
+
+
+
+Lhotka & Spacek          Expires March 24, 2019                 [Page 9]
+
+Internet-Draft             dns-zone-yang-types            September 2018
+
+
               - RFC 3110: RSA/SHA-1 SIGs and RSA KEYs in the Domain Name
                 System (DNS)
 
@@ -498,14 +521,6 @@ Internet-Draft             dns-zone-yang-types            September 2018
                 Signer (DS)
 
               - RFC 2535: Domain Name System Security Extensions
-
-
-
-
-Lhotka & Spacek          Expires March 23, 2019                 [Page 9]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
 
               - RFC 2536: DSA KEYs and SIGs in the Domain Name System
                 (DNS)
@@ -536,6 +551,14 @@ Internet-Draft             dns-zone-yang-types            September 2018
              "Geographical position.";
            reference
              "RFC 1712: DNS Encoding of Geographical Location";
+
+
+
+Lhotka & Spacek          Expires March 24, 2019                [Page 10]
+
+Internet-Draft             dns-zone-yang-types            September 2018
+
+
          }
          enum AAAA {
            value "28";
@@ -555,14 +578,6 @@ Internet-Draft             dns-zone-yang-types            September 2018
          enum NXT {
            value "30";
            status "obsolete";
-
-
-
-Lhotka & Spacek          Expires March 23, 2019                [Page 10]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
            description
              "Next domain (obsolete).";
            reference
@@ -592,6 +607,14 @@ Internet-Draft             dns-zone-yang-types            September 2018
          enum ATMA {
            value "34";
            description
+
+
+
+Lhotka & Spacek          Expires March 24, 2019                [Page 11]
+
+Internet-Draft             dns-zone-yang-types            September 2018
+
+
              "ATM address.";
            reference
              "ATM Forum Technical Committee, \"ATM Name System V2.0\",
@@ -611,14 +634,6 @@ Internet-Draft             dns-zone-yang-types            September 2018
               - RFC 3403: Dynamic Delegation Discovery System (DDDS)
                 Part Three: The Domain Name System (DNS) Database";
          }
-
-
-
-Lhotka & Spacek          Expires March 23, 2019                [Page 11]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
          enum KX {
            value "36";
            description
@@ -648,6 +663,14 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
               - RFC 6563: Moving A6 to Historic Status";
          }
+
+
+
+Lhotka & Spacek          Expires March 24, 2019                [Page 12]
+
+Internet-Draft             dns-zone-yang-types            September 2018
+
+
          enum DNAME {
            value "39";
            description
@@ -667,14 +690,6 @@ Internet-Draft             dns-zone-yang-types            September 2018
            description
              "OPT pseudo-RR.";
            reference
-
-
-
-Lhotka & Spacek          Expires March 23, 2019                [Page 12]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
              "- RFC 6891: Extension Mechanisms for DNS (EDNS(0))
 
               - RFC 3225: Indicating Resolver Support of DNSSEC";
@@ -704,6 +719,14 @@ Internet-Draft             dns-zone-yang-types            September 2018
            reference
              "RFC 4255: Using DNS to Securely Publish Secure Shell (SSH)
               Key Fingerprints";
+
+
+
+Lhotka & Spacek          Expires March 24, 2019                [Page 13]
+
+Internet-Draft             dns-zone-yang-types            September 2018
+
+
          }
          enum IPSECKEY {
            value "45";
@@ -723,14 +746,6 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
               - RFC 3755: Legacy Resolver Compatibility for Delegation
                 Signer (DS)";
-
-
-
-Lhotka & Spacek          Expires March 23, 2019                [Page 13]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
          }
          enum NSEC {
            value "47";
@@ -760,6 +775,14 @@ Internet-Draft             dns-zone-yang-types            September 2018
              "DHCID resource record.";
            reference
              "RFC 4701: A DNS Resource Record (RR) for Encoding Dynamic
+
+
+
+Lhotka & Spacek          Expires March 24, 2019                [Page 14]
+
+Internet-Draft             dns-zone-yang-types            September 2018
+
+
               Host Configuration Protocol (DHCP) Information (DHCID
               RR)";
          }
@@ -779,14 +802,6 @@ Internet-Draft             dns-zone-yang-types            September 2018
              "RFC 5155: DNS Security (DNSSEC) Hashed Authenticated
               Denial of Existence";
          }
-
-
-
-Lhotka & Spacek          Expires March 23, 2019                [Page 14]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
          enum TLSA {
            value "52";
            description
@@ -816,6 +831,14 @@ Internet-Draft             dns-zone-yang-types            September 2018
            description
              "NINFO resource record.";
          }
+
+
+
+Lhotka & Spacek          Expires March 24, 2019                [Page 15]
+
+Internet-Draft             dns-zone-yang-types            September 2018
+
+
          enum RKEY {
            value "57";
            description
@@ -835,14 +858,6 @@ Internet-Draft             dns-zone-yang-types            September 2018
               Maintenance";
          }
          enum CDNSKEY {
-
-
-
-Lhotka & Spacek          Expires March 23, 2019                [Page 15]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
            value "60";
            description
              "DNSKEY(s) the child wants reflected in DS.";
@@ -872,6 +887,14 @@ Internet-Draft             dns-zone-yang-types            September 2018
            reference
              "RFC 7208: Sender Policy Framework (SPF) for Authorizing
               Use of Domains in Email, Version 1";
+
+
+
+Lhotka & Spacek          Expires March 24, 2019                [Page 16]
+
+Internet-Draft             dns-zone-yang-types            September 2018
+
+
          }
          enum UINFO {
            value "100";
@@ -891,14 +914,6 @@ Internet-Draft             dns-zone-yang-types            September 2018
          enum UNSPEC {
            value "103";
            description
-
-
-
-Lhotka & Spacek          Expires March 23, 2019                [Page 16]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
              "IANA-reserved.";
          }
          enum NID {
@@ -928,6 +943,14 @@ Internet-Draft             dns-zone-yang-types            September 2018
          enum LP {
            value "107";
            description
+
+
+
+Lhotka & Spacek          Expires March 24, 2019                [Page 17]
+
+Internet-Draft             dns-zone-yang-types            September 2018
+
+
              "LP resource record.";
            reference
              "RFC 6742: DNS Resource Records for the Identifier-Locator
@@ -947,14 +970,6 @@ Internet-Draft             dns-zone-yang-types            September 2018
              "An EUI-64 address.";
            reference
              "RFC 7043: Resource Records for EUI-48 and EUI-64 Addresses
-
-
-
-Lhotka & Spacek          Expires March 23, 2019                [Page 17]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
               in the DNS";
          }
          enum TKEY {
@@ -984,6 +999,14 @@ Internet-Draft             dns-zone-yang-types            September 2018
            description
              "Transfer of an entire zone.";
            reference
+
+
+
+Lhotka & Spacek          Expires March 24, 2019                [Page 18]
+
+Internet-Draft             dns-zone-yang-types            September 2018
+
+
              "- RFC 1035: Domain Names - Implementation and
                 Specification
 
@@ -1003,14 +1026,6 @@ Internet-Draft             dns-zone-yang-types            September 2018
            description
              "Mail agent RRs (obsolete - see MX).";
            reference
-
-
-
-Lhotka & Spacek          Expires March 23, 2019                [Page 18]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
              "RFC 1035: Domain Names - Implementation and
               Specification";
          }
@@ -1040,6 +1055,14 @@ Internet-Draft             dns-zone-yang-types            September 2018
              "Certification authority authorization.";
            reference
              "RFC 6844: DNS Certification Authority Authorization (CAA)
+
+
+
+Lhotka & Spacek          Expires March 24, 2019                [Page 19]
+
+Internet-Draft             dns-zone-yang-types            September 2018
+
+
               Resource Record";
          }
          enum AVC {
@@ -1059,14 +1082,6 @@ Internet-Draft             dns-zone-yang-types            September 2018
            description
              "DNSSEC trust authorities.";
          }
-
-
-
-Lhotka & Spacek          Expires March 23, 2019                [Page 19]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
          enum DLV {
            value "32769";
            description
@@ -1096,10 +1111,18 @@ Internet-Draft             dns-zone-yang-types            September 2018
      }
    }
 
+
+
+
+Lhotka & Spacek          Expires March 24, 2019                [Page 20]
+
+Internet-Draft             dns-zone-yang-types            September 2018
+
+
 4.  IANA Considerations
 
-   RFC Editor: In this section, replace all occurrences of 'XXXX' with
-   the actual RFC number.
+   RFC Editor: In this section, replace all occurrences of "XXXX" with
+   the actual RFC number (and remove this note).
 
    This document defines the initial version of the IANA-maintained
    iana-dns-zone-types YANG module.
@@ -1115,13 +1138,6 @@ Internet-Draft             dns-zone-yang-types            September 2018
       added to the iana-dns-zone-types YANG module. They must instead
       be added to the "DNS CLASSes" and "Resource Record (RR) TYPEs"
       registries, respectively.
-
-
-
-Lhotka & Spacek          Expires March 23, 2019                [Page 20]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
 
    When a new RR class or type is added to the "DNS CLASSes" or
    "Resource Record (RR) TYPEs" registry, a new "enum" statement must be
@@ -1152,6 +1168,13 @@ Internet-Draft             dns-zone-yang-types            September 2018
    IANA has added this new note to the "DNS CLASSes" and "Resource
    Record (RR) TYPEs" registries:
 
+
+
+Lhotka & Spacek          Expires March 24, 2019                [Page 21]
+
+Internet-Draft             dns-zone-yang-types            September 2018
+
+
       When this registry is modified, the YANG module
       iana-dns-zone-types must be updated as defined in RFC XXXX.
 
@@ -1166,18 +1189,6 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
    The "Reference" text in the "Resource Record (RR) TYPEs" registry has
    been updated as follows:
-
-
-
-
-
-
-
-
-Lhotka & Spacek          Expires March 23, 2019                [Page 21]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
 
       OLD:
         [RFC6895][RFC1035]
@@ -1210,6 +1221,16 @@ Internet-Draft             dns-zone-yang-types            September 2018
    and otherwise introduces no technology or protocol.  Consequently,
    there are no security issues to be considered for this document.
 
+
+
+
+
+
+Lhotka & Spacek          Expires March 24, 2019                [Page 22]
+
+Internet-Draft             dns-zone-yang-types            September 2018
+
+
 6.  References
 
 6.1.  Normative References
@@ -1227,13 +1248,6 @@ Internet-Draft             dns-zone-yang-types            September 2018
               the Network Configuration Protocol (NETCONF)", RFC 6020,
               DOI 10.17487/RFC6020, October 2010,
               <https://www.rfc-editor.org/info/rfc6020>.
-
-
-
-Lhotka & Spacek          Expires March 23, 2019                [Page 22]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
 
 6.2.  Informative References
 
@@ -1268,24 +1282,6 @@ Authors' Addresses
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Lhotka & Spacek          Expires March 23, 2019                [Page 23]
+Lhotka & Spacek          Expires March 24, 2019                [Page 23]
 
 ```
