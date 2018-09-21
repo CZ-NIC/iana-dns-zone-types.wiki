@@ -2,7 +2,7 @@
 DNSOP Working Group                                            L. Lhotka
 Internet-Draft                                                 P. Spacek
 Intended status: Standards Track                                  CZ.NIC
-Expires: March 24, 2019                               September 20, 2018
+Expires: March 25, 2019                               September 21, 2018
 
 
           YANG Types for DNS Classes and Resource Record Types
@@ -11,7 +11,10 @@ Expires: March 24, 2019                               September 20, 2018
 Abstract
 
    This document contains the initial revision of the iana-dns-zone-
-   types YANG module.
+   types YANG module.  This YANG module contains derived types that
+   reflect two IANA registries: DNS CLASSes and Resource Record (RR)
+   TYPEs.  These YANG types are intended as a minimum basis for future
+   data modeling work.
 
 Status of This Memo
 
@@ -28,7 +31,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on March 24, 2019.
+   This Internet-Draft will expire on March 25, 2019.
 
 Copyright Notice
 
@@ -47,10 +50,7 @@ Copyright Notice
 
 
 
-
-
-
-Lhotka & Spacek          Expires March 24, 2019                 [Page 1]
+Lhotka & Spacek          Expires March 25, 2019                 [Page 1]
 
 Internet-Draft             dns-zone-yang-types            September 2018
 
@@ -106,7 +106,7 @@ Table of Contents
 
 
 
-Lhotka & Spacek          Expires March 24, 2019                 [Page 2]
+Lhotka & Spacek          Expires March 25, 2019                 [Page 2]
 
 Internet-Draft             dns-zone-yang-types            September 2018
 
@@ -162,7 +162,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
 
 
-Lhotka & Spacek          Expires March 24, 2019                 [Page 3]
+Lhotka & Spacek          Expires March 25, 2019                 [Page 3]
 
 Internet-Draft             dns-zone-yang-types            September 2018
 
@@ -218,7 +218,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
 
 
-Lhotka & Spacek          Expires March 24, 2019                 [Page 4]
+Lhotka & Spacek          Expires March 25, 2019                 [Page 4]
 
 Internet-Draft             dns-zone-yang-types            September 2018
 
@@ -274,7 +274,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
 
 
-Lhotka & Spacek          Expires March 24, 2019                 [Page 5]
+Lhotka & Spacek          Expires March 25, 2019                 [Page 5]
 
 Internet-Draft             dns-zone-yang-types            September 2018
 
@@ -330,7 +330,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
 
 
-Lhotka & Spacek          Expires March 24, 2019                 [Page 6]
+Lhotka & Spacek          Expires March 25, 2019                 [Page 6]
 
 Internet-Draft             dns-zone-yang-types            September 2018
 
@@ -386,7 +386,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
 
 
-Lhotka & Spacek          Expires March 24, 2019                 [Page 7]
+Lhotka & Spacek          Expires March 25, 2019                 [Page 7]
 
 Internet-Draft             dns-zone-yang-types            September 2018
 
@@ -442,7 +442,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
 
 
-Lhotka & Spacek          Expires March 24, 2019                 [Page 8]
+Lhotka & Spacek          Expires March 25, 2019                 [Page 8]
 
 Internet-Draft             dns-zone-yang-types            September 2018
 
@@ -498,7 +498,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
 
 
-Lhotka & Spacek          Expires March 24, 2019                 [Page 9]
+Lhotka & Spacek          Expires March 25, 2019                 [Page 9]
 
 Internet-Draft             dns-zone-yang-types            September 2018
 
@@ -554,7 +554,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
 
 
-Lhotka & Spacek          Expires March 24, 2019                [Page 10]
+Lhotka & Spacek          Expires March 25, 2019                [Page 10]
 
 Internet-Draft             dns-zone-yang-types            September 2018
 
@@ -610,7 +610,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
 
 
-Lhotka & Spacek          Expires March 24, 2019                [Page 11]
+Lhotka & Spacek          Expires March 25, 2019                [Page 11]
 
 Internet-Draft             dns-zone-yang-types            September 2018
 
@@ -666,7 +666,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
 
 
-Lhotka & Spacek          Expires March 24, 2019                [Page 12]
+Lhotka & Spacek          Expires March 25, 2019                [Page 12]
 
 Internet-Draft             dns-zone-yang-types            September 2018
 
@@ -722,7 +722,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
 
 
-Lhotka & Spacek          Expires March 24, 2019                [Page 13]
+Lhotka & Spacek          Expires March 25, 2019                [Page 13]
 
 Internet-Draft             dns-zone-yang-types            September 2018
 
@@ -778,7 +778,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
 
 
-Lhotka & Spacek          Expires March 24, 2019                [Page 14]
+Lhotka & Spacek          Expires March 25, 2019                [Page 14]
 
 Internet-Draft             dns-zone-yang-types            September 2018
 
@@ -834,7 +834,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
 
 
-Lhotka & Spacek          Expires March 24, 2019                [Page 15]
+Lhotka & Spacek          Expires March 25, 2019                [Page 15]
 
 Internet-Draft             dns-zone-yang-types            September 2018
 
@@ -890,7 +890,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
 
 
-Lhotka & Spacek          Expires March 24, 2019                [Page 16]
+Lhotka & Spacek          Expires March 25, 2019                [Page 16]
 
 Internet-Draft             dns-zone-yang-types            September 2018
 
@@ -946,7 +946,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
 
 
-Lhotka & Spacek          Expires March 24, 2019                [Page 17]
+Lhotka & Spacek          Expires March 25, 2019                [Page 17]
 
 Internet-Draft             dns-zone-yang-types            September 2018
 
@@ -1002,7 +1002,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
 
 
-Lhotka & Spacek          Expires March 24, 2019                [Page 18]
+Lhotka & Spacek          Expires March 25, 2019                [Page 18]
 
 Internet-Draft             dns-zone-yang-types            September 2018
 
@@ -1058,7 +1058,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
 
 
-Lhotka & Spacek          Expires March 24, 2019                [Page 19]
+Lhotka & Spacek          Expires March 25, 2019                [Page 19]
 
 Internet-Draft             dns-zone-yang-types            September 2018
 
@@ -1114,7 +1114,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
 
 
-Lhotka & Spacek          Expires March 24, 2019                [Page 20]
+Lhotka & Spacek          Expires March 25, 2019                [Page 20]
 
 Internet-Draft             dns-zone-yang-types            September 2018
 
@@ -1159,21 +1159,24 @@ Internet-Draft             dns-zone-yang-types            September 2018
    "reference":   Replicate the reference from the registry, if any, and
                   add the title of the document, if applicable.
 
-   Unassigned or reserved values are not included in the YANG module.
+   Unassigned or reserved values are not included in the "rr-class-name"
+   and "rr-type-name" enumeration types.
 
    Each time the iana-dns-zone-types YANG module is updated, a new
    "revision" statement must be added before the existing "revision"
    statements.
 
-   IANA has added this new note to the "DNS CLASSes" and "Resource
-   Record (RR) TYPEs" registries:
 
 
 
-Lhotka & Spacek          Expires March 24, 2019                [Page 21]
+
+Lhotka & Spacek          Expires March 25, 2019                [Page 21]
 
 Internet-Draft             dns-zone-yang-types            September 2018
 
+
+   IANA has added this new note to the "DNS CLASSes" and "Resource
+   Record (RR) TYPEs" registries:
 
       When this registry is modified, the YANG module
       iana-dns-zone-types must be updated as defined in RFC XXXX.
@@ -1223,10 +1226,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
 
 
-
-
-
-Lhotka & Spacek          Expires March 24, 2019                [Page 22]
+Lhotka & Spacek          Expires March 25, 2019                [Page 22]
 
 Internet-Draft             dns-zone-yang-types            September 2018
 
@@ -1282,5 +1282,5 @@ Authors' Addresses
 
 
 
-Lhotka & Spacek          Expires March 24, 2019                [Page 23]
+Lhotka & Spacek          Expires March 25, 2019                [Page 23]
 ```
