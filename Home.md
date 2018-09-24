@@ -2,19 +2,18 @@
 DNSOP Working Group                                            L. Lhotka
 Internet-Draft                                                 P. Spacek
 Intended status: Standards Track                                  CZ.NIC
-Expires: March 25, 2019                               September 21, 2018
+Expires: March 28, 2019                               September 24, 2018
 
 
           YANG Types for DNS Classes and Resource Record Types
-                 draft-lhotka-dnsop-zone-yang-types-00
+               draft-lhotka-dnsop-iana-class-type-yang-00
 
 Abstract
 
-   This document contains the initial revision of the iana-dns-zone-
-   types YANG module.  This YANG module contains derived types that
-   reflect two IANA registries: DNS CLASSes and Resource Record (RR)
-   TYPEs.  These YANG types are intended as a minimum basis for future
-   data modeling work.
+   This document contains the initial revision of the YANG module iana-
+   dns-class-rr-type that contains derived types reflecting two IANA
+   registries: DNS CLASSes and Resource Record (RR) TYPEs.  These YANG
+   types are intended as a minimum basis for future data modeling work.
 
 Status of This Memo
 
@@ -31,7 +30,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on March 25, 2019.
+   This Internet-Draft will expire on March 28, 2019.
 
 Copyright Notice
 
@@ -50,9 +49,10 @@ Copyright Notice
 
 
 
-Lhotka & Spacek          Expires March 25, 2019                 [Page 1]
+
+Lhotka & Spacek          Expires March 28, 2019                 [Page 1]
 
-Internet-Draft             dns-zone-yang-types            September 2018
+Internet-Draft         iana-dns-class-rr-type-yang        September 2018
 
 
 Table of Contents
@@ -71,48 +71,48 @@ Table of Contents
 
 1.  Introduction
 
-   This document contains the initial revision of the iana-dns-zone-
-   types YANG module.  This module defines derived types for the common
+   This document contains the initial revision of the YANG module iana-
+   dns-class-rr-type.  This module defines derived types for the common
    parameters of DNS resource records (RR): class and type.  These YANG
-   types, "rr-class" and "rr-type", reflect the IANA registries "DNS
+   types, "dns-class" and "rr-type", reflect the IANA registries "DNS
    CLASSes" and "Resource Record (RR) TYPEs" [IANA-DNS-PARAMETERS].
 
    Whenever a new class or RR type is added to the above registries, the
-   iana-dns-zone-types YANG module is also updated by IANA.
+   iana-dns-class-rr-type YANG module is also updated by IANA.
 
 2.  YANG Design Considerations
 
    The IANA document "Domain Name System (DNS) Parameters"
    [IANA-DNS-PARAMETERS] contains altogether thirteen registries.  The
-   YANG module iana-dns-zone-types defines derived types corresponding
-   to only two of the registries that are useful for modeling zone data,
-   namely "DNS CLASSes" and "Resource Record (RR) TYPEs".  It is
-   expected that other registries in [IANA-DNS-PARAMETERS] will be
-   similarly reflected in future YANG modules as necessary.  This way,
-   an appropriate combination of YANG modules can be chosen depending on
-   which YANG types are needed for a given data modeling purpose.
+   YANG module iana-dns-class-rr-type defines derived types
+   corresponding to only two of the registries that are essential for
+   data models involving zone data, namely "DNS CLASSes" and "Resource
+   Record (RR) TYPEs".  It is expected that the remaining registries in
+   [IANA-DNS-PARAMETERS], as well as other DNS-related IANA registries,
+   will be analogically reflected in future YANG modules as necessary.
+   This way, an appropriate combination of YANG modules can be chosen
+   depending on which YANG types are needed for a given data modeling
+   purpose.
 
-   [RFC3597] introduced the option of specifying an RR class or type via
-   its assigned decimal number, as an alternative to specifying the
-   mnemonic name.  For example, the "IN" class can be equivalently
-   written as "CLASS1", and "AAAA" type as "TYPE28".
+   [RFC3597] introduced the option of specifying a class or type via its
+   assigned decimal number, as an alternative to the mnemonic name.  For
+   example, the "IN" class can be equivalently written as "CLASS1", and
+   "AAAA" type as "TYPE28".
 
-   Accordingly, the derived types "rr-class" and "rr-type" are defined
+   Accordingly, the derived types "dns-class" and "rr-type" are defined
    in the YANG module as a union of two member types:
 
    o  16-bit decimal integer ("uint16")
 
 
 
-
-
-Lhotka & Spacek          Expires March 25, 2019                 [Page 2]
+Lhotka & Spacek          Expires March 28, 2019                 [Page 2]
 
-Internet-Draft             dns-zone-yang-types            September 2018
+Internet-Draft         iana-dns-class-rr-type-yang        September 2018
 
 
-   o  mnemonic name, represented by the enumeration type "rr-class-name"
-      and "rr-type-name", respectively.
+   o  mnemonic name, represented by the enumeration type "dns-class-
+      name" and "rr-type-name", respectively.
 
    As unassigned and reserved class and types values are not included in
    the mnemonic name enumerations, they can be used only via their
@@ -124,13 +124,13 @@ Internet-Draft             dns-zone-yang-types            September 2018
    the actual RFC number and all occurrences of the revision date below
    with the date of RFC publication (and remove this note).
 
-   module iana-dns-zone-types {
+   module iana-dns-class-rr-type {
 
      yang-version 1.1;
 
-     namespace "urn:ietf:params:xml:ns:yang:iana-dns-zone-types";
+     namespace "urn:ietf:params:xml:ns:yang:iana-dns-class-rr-type";
 
-     prefix dnszone;
+     prefix dnsct;
 
      organization
        "Internet Assigned Numbers Authority (IANA)";
@@ -147,9 +147,8 @@ Internet-Draft             dns-zone-yang-types            September 2018
         <mailto:iana@iana.org>";
 
      description
-       "This YANG module defines two common derived types to be used for
-        DNS zone data. Both types are direct counterparts of the
-        corresponding IANA registries.
+       "This YANG module translates IANA registries 'DNS CLASSes' and
+        'Resource Record (RR) TYPEs' to YANG derived types.
 
         Copyright (c) 2018 IETF Trust and the persons identified as
         authors of the code. All rights reserved.
@@ -159,15 +158,14 @@ Internet-Draft             dns-zone-yang-types            September 2018
         the license terms contained in, the Simplified BSD License set
         forth in Section 4.c of the IETF Trust's Legal Provisions
         Relating to IETF Documents
-
-
-
-Lhotka & Spacek          Expires March 25, 2019                 [Page 3]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
         (https://trustee.ietf.org/license-info).
+
+
+
+Lhotka & Spacek          Expires March 28, 2019                 [Page 3]
+
+Internet-Draft         iana-dns-class-rr-type-yang        September 2018
+
 
         This version of this YANG module is part of RFC XXXX
         (https://tools.ietf.org/html/rfcXXXX); see the RFC itself for
@@ -177,16 +175,17 @@ Internet-Draft             dns-zone-yang-types            September 2018
        "IANA 'Domain Name System (DNS) Parameters' registry
         https://www.iana.org/assignments/dns-parameters";
 
-     revision 2018-09-20 {
+     revision 2018-09-24 {
        description
          "Initial revision.";
        reference
-         "RFC XXXX: YANG Types for DNS Resource Records";
+         "RFC XXXX: YANG Types for DNS Classes and Resource Record
+          Types";
      }
 
      /* Typedefs */
 
-     typedef rr-class-name {
+     typedef dns-class-name {
        type enumeration {
          enum IN {
            value "1";
@@ -215,15 +214,15 @@ Internet-Draft             dns-zone-yang-types            September 2018
          enum NONE {
            value "254";
            description
+             "QCLASS NONE";
 
 
 
-Lhotka & Spacek          Expires March 25, 2019                 [Page 4]
+Lhotka & Spacek          Expires March 28, 2019                 [Page 4]
 
-Internet-Draft             dns-zone-yang-types            September 2018
+Internet-Draft         iana-dns-class-rr-type-yang        September 2018
 
 
-             "QCLASS NONE - only meaningful in queries";
            reference
              "RFC 2136: Dynamic Updates in the Domain Name System (DNS
               UPDATE)";
@@ -231,7 +230,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
          enum ANY {
            value "255";
            description
-             "QCLASS * (ANY) - only meaningful in queries";
+             "QCLASS * (ANY)";
            reference
              "RFC 1035: Domain Names - Implementation and
               Specification";
@@ -239,19 +238,19 @@ Internet-Draft             dns-zone-yang-types            September 2018
        }
        description
          "This enumeration type defines mnemonic names and corresponding
-          numeric values of DNS resource record classes.";
+          numeric values of DNS classes.";
        reference
          "RFC 6895: Domain Name System (DNS) IANA Considerations";
      }
 
-     typedef rr-class {
+     typedef dns-class {
        type union {
          type uint16;
-         type rr-class-name;
+         type dns-class-name;
        }
        description
-         "This type allows for referring to a DNS resource record class
-          using either the assigned mnemonic name or numeric value.";
+         "This type allows for referring to a DNS class using either the
+          assigned mnemonic name or numeric value.";
      }
 
      typedef rr-type-name {
@@ -271,15 +270,15 @@ Internet-Draft             dns-zone-yang-types            September 2018
            reference
              "RFC 1035: Domain Names - Implementation and
               Specification";
-
-
-
-Lhotka & Spacek          Expires March 25, 2019                 [Page 5]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
          }
+
+
+
+Lhotka & Spacek          Expires March 28, 2019                 [Page 5]
+
+Internet-Draft         iana-dns-class-rr-type-yang        September 2018
+
+
          enum MD {
            value "3";
            status "obsolete";
@@ -327,15 +326,15 @@ Internet-Draft             dns-zone-yang-types            September 2018
            description
              "A mail group member (experimental).";
            reference
-
-
-
-Lhotka & Spacek          Expires March 25, 2019                 [Page 6]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
              "RFC 1035: Domain Names - Implementation and
+
+
+
+Lhotka & Spacek          Expires March 28, 2019                 [Page 6]
+
+Internet-Draft         iana-dns-class-rr-type-yang        September 2018
+
+
               Specification";
          }
          enum MR {
@@ -383,15 +382,15 @@ Internet-Draft             dns-zone-yang-types            September 2018
            description
              "Mailbox or mail list information.";
            reference
-
-
-
-Lhotka & Spacek          Expires March 25, 2019                 [Page 7]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
              "RFC 1035: Domain Names - Implementation and
+
+
+
+Lhotka & Spacek          Expires March 28, 2019                 [Page 7]
+
+Internet-Draft         iana-dns-class-rr-type-yang        September 2018
+
+
               Specification";
          }
          enum MX {
@@ -439,15 +438,15 @@ Internet-Draft             dns-zone-yang-types            September 2018
              "ISDN address.";
            reference
              "RFC 1183: New DNS RR Definitions";
-
-
-
-Lhotka & Spacek          Expires March 25, 2019                 [Page 8]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
          }
+
+
+
+Lhotka & Spacek          Expires March 28, 2019                 [Page 8]
+
+Internet-Draft         iana-dns-class-rr-type-yang        September 2018
+
+
          enum RT {
            value "21";
            description
@@ -495,15 +494,15 @@ Internet-Draft             dns-zone-yang-types            September 2018
               - RFC 2931: DNS Request and Transaction Signatures
                 (SIG(0)s)
 
-
-
-
-Lhotka & Spacek          Expires March 25, 2019                 [Page 9]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
               - RFC 3110: RSA/SHA-1 SIGs and RSA KEYs in the Domain Name
+
+
+
+Lhotka & Spacek          Expires March 28, 2019                 [Page 9]
+
+Internet-Draft         iana-dns-class-rr-type-yang        September 2018
+
+
                 System (DNS)
 
               - RFC 3008: Domain Name System Security (DNSSEC) Signing
@@ -551,15 +550,15 @@ Internet-Draft             dns-zone-yang-types            September 2018
              "Geographical position.";
            reference
              "RFC 1712: DNS Encoding of Geographical Location";
-
-
-
-Lhotka & Spacek          Expires March 25, 2019                [Page 10]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
          }
+
+
+
+Lhotka & Spacek          Expires March 28, 2019                [Page 10]
+
+Internet-Draft         iana-dns-class-rr-type-yang        September 2018
+
+
          enum AAAA {
            value "28";
            description
@@ -607,15 +606,15 @@ Internet-Draft             dns-zone-yang-types            September 2018
          enum ATMA {
            value "34";
            description
-
-
-
-Lhotka & Spacek          Expires March 25, 2019                [Page 11]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
              "ATM address.";
+
+
+
+Lhotka & Spacek          Expires March 28, 2019                [Page 11]
+
+Internet-Draft         iana-dns-class-rr-type-yang        September 2018
+
+
            reference
              "ATM Forum Technical Committee, 'ATM Name System V2.0',
               AF-DANS-0152.00, July 2000";
@@ -663,15 +662,15 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
               - RFC 6563: Moving A6 to Historic Status";
          }
-
-
-
-Lhotka & Spacek          Expires March 25, 2019                [Page 12]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
          enum DNAME {
+
+
+
+Lhotka & Spacek          Expires March 28, 2019                [Page 12]
+
+Internet-Draft         iana-dns-class-rr-type-yang        September 2018
+
+
            value "39";
            description
              "DNAME.";
@@ -719,15 +718,15 @@ Internet-Draft             dns-zone-yang-types            September 2018
            reference
              "RFC 4255: Using DNS to Securely Publish Secure Shell (SSH)
               Key Fingerprints";
-
-
-
-Lhotka & Spacek          Expires March 25, 2019                [Page 13]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
          }
+
+
+
+Lhotka & Spacek          Expires March 28, 2019                [Page 13]
+
+Internet-Draft         iana-dns-class-rr-type-yang        September 2018
+
+
          enum IPSECKEY {
            value "45";
            description
@@ -775,15 +774,15 @@ Internet-Draft             dns-zone-yang-types            September 2018
              "DHCID resource record.";
            reference
              "RFC 4701: A DNS Resource Record (RR) for Encoding Dynamic
-
-
-
-Lhotka & Spacek          Expires March 25, 2019                [Page 14]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
               Host Configuration Protocol (DHCP) Information (DHCID
+
+
+
+Lhotka & Spacek          Expires March 28, 2019                [Page 14]
+
+Internet-Draft         iana-dns-class-rr-type-yang        September 2018
+
+
               RR)";
          }
          enum NSEC3 {
@@ -831,15 +830,15 @@ Internet-Draft             dns-zone-yang-types            September 2018
            description
              "NINFO resource record.";
          }
-
-
-
-Lhotka & Spacek          Expires March 25, 2019                [Page 15]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
          enum RKEY {
+
+
+
+Lhotka & Spacek          Expires March 28, 2019                [Page 15]
+
+Internet-Draft         iana-dns-class-rr-type-yang        September 2018
+
+
            value "57";
            description
              "RKEY resource record.";
@@ -887,15 +886,15 @@ Internet-Draft             dns-zone-yang-types            September 2018
            reference
              "RFC 7208: Sender Policy Framework (SPF) for Authorizing
               Use of Domains in Email, Version 1";
-
-
-
-Lhotka & Spacek          Expires March 25, 2019                [Page 16]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
          }
+
+
+
+Lhotka & Spacek          Expires March 28, 2019                [Page 16]
+
+Internet-Draft         iana-dns-class-rr-type-yang        September 2018
+
+
          enum UINFO {
            value "100";
            description
@@ -943,15 +942,15 @@ Internet-Draft             dns-zone-yang-types            September 2018
          enum LP {
            value "107";
            description
-
-
-
-Lhotka & Spacek          Expires March 25, 2019                [Page 17]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
              "LP resource record.";
+
+
+
+Lhotka & Spacek          Expires March 28, 2019                [Page 17]
+
+Internet-Draft         iana-dns-class-rr-type-yang        September 2018
+
+
            reference
              "RFC 6742: DNS Resource Records for the Identifier-Locator
               Network Protocol (ILNP)";
@@ -999,15 +998,15 @@ Internet-Draft             dns-zone-yang-types            September 2018
            description
              "Transfer of an entire zone.";
            reference
-
-
-
-Lhotka & Spacek          Expires March 25, 2019                [Page 18]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
              "- RFC 1035: Domain Names - Implementation and
+
+
+
+Lhotka & Spacek          Expires March 28, 2019                [Page 18]
+
+Internet-Draft         iana-dns-class-rr-type-yang        September 2018
+
+
                 Specification
 
               - RFC 5936: DNS Zone Transfer Protocol (AXFR)";
@@ -1055,15 +1054,15 @@ Internet-Draft             dns-zone-yang-types            September 2018
              "Certification authority authorization.";
            reference
              "RFC 6844: DNS Certification Authority Authorization (CAA)
-
-
-
-Lhotka & Spacek          Expires March 25, 2019                [Page 19]
-
-Internet-Draft             dns-zone-yang-types            September 2018
-
-
               Resource Record";
+
+
+
+Lhotka & Spacek          Expires March 28, 2019                [Page 19]
+
+Internet-Draft         iana-dns-class-rr-type-yang        September 2018
+
+
          }
          enum AVC {
            value "258";
@@ -1093,7 +1092,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
        }
        description
          "This enumeration type defines mnemonic names and corresponding
-          numeric values of DNS resource record classes.";
+          numeric values of DNS resource record types.";
        reference
          "- RFC 6895: Domain Name System (DNS) IANA Considerations
 
@@ -1114,9 +1113,10 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
 
 
-Lhotka & Spacek          Expires March 25, 2019                [Page 20]
+
+Lhotka & Spacek          Expires March 28, 2019                [Page 20]
 
-Internet-Draft             dns-zone-yang-types            September 2018
+Internet-Draft         iana-dns-class-rr-type-yang        September 2018
 
 
 4.  IANA Considerations
@@ -1125,44 +1125,44 @@ Internet-Draft             dns-zone-yang-types            September 2018
    the actual RFC number (and remove this note).
 
    This document defines the initial version of the IANA-maintained
-   iana-dns-zone-types YANG module.
+   iana-dns-class-rr-type YANG module.
 
-   The iana-dns-zone-types YANG module is intended to reflect the "DNS
-   CLASSes" and "Resource Record (RR) TYPEs" registries in
+   The iana-dns-class-rr-type YANG module is intended to reflect the
+   "DNS CLASSes" and "Resource Record (RR) TYPEs" registries in
    [IANA-DNS-PARAMETERS].
 
-   IANA has added this new note to the "iana-dns-zone-types YANG Module"
-   registry:
+   IANA has added this new note to the "iana-dns-class-rr-type YANG
+   Module" registry:
 
       Classes and types of DNS resource records must not be directly
-      added to the iana-dns-zone-types YANG module. They must instead
+      added to the iana-dns-class-rr-type YANG module. They must instead
       be added to the "DNS CLASSes" and "Resource Record (RR) TYPEs"
       registries, respectively.
 
-   When a new RR class or type is added to the "DNS CLASSes" or
+   When a new DNS class or RR type is added to the "DNS CLASSes" or
    "Resource Record (RR) TYPEs" registry, a new "enum" statement must be
-   added to the "rr-class-name" or "rr-type-name" type, respectively.
+   added to the "dns-class-name" or "rr-type-name" type, respectively.
    The assigned name defined by the "enum" statement is the same as the
-   mnemonic name of the new RR class or type.  The following
-   substatements to the "enum" statement should be defined:
+   mnemonic name of the new class or type.  The following substatements
+   to the "enum" statement should be defined:
 
    "value":       Use the decimal value from the registry.
 
-   "status":      Include only if a RR class or type registration has
-                  been deprecated (use the value "deprecated") or
-                  obsoleted (use the value "obsolete").
+   "status":      Include only if a class or type registration has been
+                  deprecated (use the value "deprecated") or obsoleted
+                  (use the value "obsolete").
 
    "description": Replicate the corresponding information from the
-                  registry, namely the full name of the new RR class, or
-                  the meaning of the new RR type, if any.
+                  registry, namely the full name of the new DNS class,
+                  or the meaning of the new RR type, if any.
 
    "reference":   Replicate the reference from the registry, if any, and
                   add the title of the document, if applicable.
 
-   Unassigned or reserved values are not included in the "rr-class-name"
-   and "rr-type-name" enumeration types.
+   Unassigned or reserved values are not included in the "dns-class-
+   name" and "rr-type-name" enumeration types.
 
-   Each time the iana-dns-zone-types YANG module is updated, a new
+   Each time the iana-dns-class-rr-type YANG module is updated, a new
    "revision" statement must be added before the existing "revision"
    statements.
 
@@ -1170,16 +1170,16 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
 
 
-Lhotka & Spacek          Expires March 25, 2019                [Page 21]
+Lhotka & Spacek          Expires March 28, 2019                [Page 21]
 
-Internet-Draft             dns-zone-yang-types            September 2018
+Internet-Draft         iana-dns-class-rr-type-yang        September 2018
 
 
    IANA has added this new note to the "DNS CLASSes" and "Resource
    Record (RR) TYPEs" registries:
 
       When this registry is modified, the YANG module
-      iana-dns-zone-types must be updated as defined in RFC XXXX.
+      iana-dns-class-rr-type must be updated as defined in RFC XXXX.
 
    The "Reference" text in the "DNS CLASSes" registry has been updated
    as follows:
@@ -1204,7 +1204,7 @@ Internet-Draft             dns-zone-yang-types            September 2018
    This document registers a URI in the "IETF XML Registry" [RFC3688].
    The following registration has been made:
 
-      URI: urn:ietf:params:xml:ns:yang:iana-dns-zone-types
+      URI: urn:ietf:params:xml:ns:yang:iana-dns-class-rr-type
       Registrant Contact: The IESG.
       XML: N/A, the requested URI is an XML namespace.
 
@@ -1213,9 +1213,9 @@ Internet-Draft             dns-zone-yang-types            September 2018
    This document registers a YANG module in the "YANG Module Names"
    registry [RFC6020].  The following registration has been made:
 
-      name:      iana-dns-zone-types
-      namespace: urn:ietf:params:xml:ns:yang:iana-dns-zone-types
-      prefix:    dnszone
+      name:      iana-dns-class-rr-type
+      namespace: urn:ietf:params:xml:ns:yang:iana-dns-class-rr-type
+      prefix:    dnsct
       reference: RFC XXXX
 
 5.  Security Considerations
@@ -1226,9 +1226,9 @@ Internet-Draft             dns-zone-yang-types            September 2018
 
 
 
-Lhotka & Spacek          Expires March 25, 2019                [Page 22]
+Lhotka & Spacek          Expires March 28, 2019                [Page 22]
 
-Internet-Draft             dns-zone-yang-types            September 2018
+Internet-Draft         iana-dns-class-rr-type-yang        September 2018
 
 
 6.  References
@@ -1282,5 +1282,5 @@ Authors' Addresses
 
 
 
-Lhotka & Spacek          Expires March 25, 2019                [Page 23]
+Lhotka & Spacek          Expires March 28, 2019                [Page 23]
 ```
