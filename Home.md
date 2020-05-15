@@ -1,10 +1,7 @@
 ```
 module iana-dns-class-rr-type {
-
   yang-version 1.1;
-
   namespace "urn:ietf:params:xml:ns:yang:iana-dns-class-rr-type";
-
   prefix dnsct;
 
   organization
@@ -45,7 +42,7 @@ module iana-dns-class-rr-type {
     "IANA 'Domain Name System (DNS) Parameters' registry
      https://www.iana.org/assignments/dns-parameters";
 
-  revision 2019-11-25 {
+  revision 2020-05-07 {
     description
       "Initial revision.";
     reference
@@ -745,7 +742,7 @@ Plan - Name Service, April 1987.";
         description
           "Automatic Multicast Tunneling Relay";
         reference
-          "draft-ietf-mboned-driad-amt-discovery";
+          "RFC 8777";
       }
       enum TA {
         value 32768;
@@ -762,7 +759,7 @@ Plan - Name Service, April 1987.";
         description
           "DNSSEC Lookaside Validation (OBSOLETE)";
         reference
-          "- RFC-ietf-dnsop-obsolete-dlv-02
+          "- RFC 8749
            - RFC 4431";
       }
     }
