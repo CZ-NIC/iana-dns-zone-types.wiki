@@ -1,7 +1,7 @@
-```
 module iana-dns-class-rr-type {
   yang-version 1.1;
-  namespace "urn:ietf:params:xml:ns:yang:iana-dns-class-rr-type";
+  namespace
+    "urn:ietf:params:xml:ns:yang:iana-dns-class-rr-type";
   prefix dnsct;
 
   organization
@@ -22,7 +22,7 @@ module iana-dns-class-rr-type {
     "This YANG module translates IANA registries 'DNS CLASSes' and
      'Resource Record (RR) TYPEs' to YANG derived types.
 
-     Copyright (c) 2019 IETF Trust and the persons identified as
+     Copyright (c) 2020 IETF Trust and the persons identified as
      authors of the code. All rights reserved.
 
      Redistribution and use in source and binary forms, with or
@@ -33,16 +33,16 @@ module iana-dns-class-rr-type {
      (https://trustee.ietf.org/license-info).
 
      This initial version of this YANG module was generated from
-     the corresponding IANA registries using a XSLT stylesheet
+     the corresponding IANA registries using an XSLT stylesheet
      from Appendix A of RFC XXXX
-     (https://tools.ietf.org/html/rfcXXXX); see the RFC itself for
-     full legal notices.";
+     (https://www.rfc-editor.org/info/rfcXXXX); see the RFC itself
+     for full legal notices.";
 
   reference
     "IANA 'Domain Name System (DNS) Parameters' registry
      https://www.iana.org/assignments/dns-parameters";
 
-  revision 2020-05-07 {
+  revision 2021-05-26 {
     description
       "Initial revision.";
     reference
@@ -282,28 +282,28 @@ Plan - Name Service, April 1987.";
         description
           "for security signature";
         reference
-          "- RFC 4034
-           - RFC 3755
-           - RFC 2535
+          "- RFC 2535
            - RFC 2536
            - RFC 2537
            - RFC 2931
+           - RFC 3008
            - RFC 3110
-           - RFC 3008";
+           - RFC 3755
+           - RFC 4034";
       }
       enum KEY {
         value 25;
         description
           "for security key";
         reference
-          "- RFC 4034
-           - RFC 3755
-           - RFC 2535
+          "- RFC 2535
            - RFC 2536
            - RFC 2537
            - RFC 2539
            - RFC 3008
-           - RFC 3110";
+           - RFC 3110
+           - RFC 3755
+           - RFC 4034";
       }
       enum PX {
         value 26;
@@ -339,8 +339,8 @@ Plan - Name Service, April 1987.";
         description
           "Next Domain (OBSOLETE)";
         reference
-          "- RFC 3755
-           - RFC 2535";
+          "- RFC 2535
+           - RFC 3755";
       }
       enum EID {
         value 31;
@@ -377,8 +377,8 @@ Plan - Name Service, April 1987.";
         description
           "Naming Authority Pointer";
         reference
-          "- RFC 2915
-           - RFC 2168
+          "- RFC 2168
+           - RFC 2915
            - RFC 3403";
       }
       enum KX {
@@ -401,8 +401,8 @@ Plan - Name Service, April 1987.";
         description
           "A6 (OBSOLETE - use AAAA)";
         reference
-          "- RFC 3226
-           - RFC 2874
+          "- RFC 2874
+           - RFC 3226
            - RFC 6563";
       }
       enum DNAME {
@@ -425,8 +425,8 @@ Plan - Name Service, April 1987.";
         description
           "OPT";
         reference
-          "- RFC 6891
-           - RFC 3225";
+          "- RFC 3225
+           - RFC 6891";
       }
       enum APL {
         value 42;
@@ -440,8 +440,8 @@ Plan - Name Service, April 1987.";
         description
           "Delegation Signer";
         reference
-          "- RFC 4034
-           - RFC 3658";
+          "- RFC 3658
+           - RFC 4034";
       }
       enum SSHFP {
         value 44;
@@ -462,24 +462,25 @@ Plan - Name Service, April 1987.";
         description
           "RRSIG";
         reference
-          "- RFC 4034
-           - RFC 3755";
+          "- RFC 3755
+           - RFC 4034";
       }
       enum NSEC {
         value 47;
         description
           "NSEC";
         reference
-          "- RFC 4034
-           - RFC 3755";
+          "- RFC 3755
+           - RFC 4034
+           - RFC-ietf-dnsop-nsec-ttl-05";
       }
       enum DNSKEY {
         value 48;
         description
           "DNSKEY";
         reference
-          "- RFC 4034
-           - RFC 3755";
+          "- RFC 3755
+           - RFC 4034";
       }
       enum DHCID {
         value 49;
@@ -493,7 +494,8 @@ Plan - Name Service, April 1987.";
         description
           "NSEC3";
         reference
-          "RFC 5155";
+          "- RFC 5155
+           - RFC-ietf-dnsop-nsec-ttl-05";
       }
       enum NSEC3PARAM {
         value 51;
@@ -575,9 +577,23 @@ Plan - Name Service, April 1987.";
       enum ZONEMD {
         value 63;
         description
-          "message digest for DNS zone";
+          "Message Digest Over Zone Data";
         reference
-          "draft-wessels-dns-zone-digest";
+          "RFC 8976";
+      }
+      enum SVCB {
+        value 64;
+        description
+          "Service Binding";
+        reference
+          "draft-ietf-dnsop-svcb-https-00";
+      }
+      enum HTTPS {
+        value 65;
+        description
+          "HTTPS Binding";
+        reference
+          "draft-ietf-dnsop-svcb-https-00";
       }
       enum SPF {
         value 99;
@@ -668,7 +684,7 @@ Plan - Name Service, April 1987.";
         description
           "Transaction Signature";
         reference
-          "RFC 2845";
+          "RFC 8945";
       }
       enum IXFR {
         value 251;
@@ -782,4 +798,3 @@ Plan - Name Service, April 1987.";
        using either the assigned mnemonic name or numeric value.";
   }
 }
-```
