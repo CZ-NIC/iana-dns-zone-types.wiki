@@ -1,3 +1,4 @@
+```
 module iana-dns-class-rr-type {
   yang-version 1.1;
   namespace
@@ -798,3 +799,4 @@ Plan - Name Service, April 1987.";
        using either the assigned mnemonic name or numeric value.";
   }
 }
+```
